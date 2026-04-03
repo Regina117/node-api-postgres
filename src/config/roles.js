@@ -3,8 +3,8 @@ const AccessControl = require('accesscontrol');
 const ac = new AccessControl();
 
 const roleIds = {
-	ADMIN: '1',
-	USER: '2',
+	ADMIN: '2',
+	USER: '3',
 };
 
 const resources = {

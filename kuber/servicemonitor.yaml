@@ -1,0 +1,16 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: node-api
+  namespace: default
+  labels:
+    app: node-api
+    release: monitoring
+spec:
+  selector:
+    matchLabels:
+      app: node-api
+  endpoints:
+  - port: http
+    path: /metrics
+    interval: 15s

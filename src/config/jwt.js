@@ -22,6 +22,9 @@ function jwt() {
 		path: [
 			// public routes that don't require authentication
 			/\/v[1-9](\d)*\/(auth|docs)\/.*/,
+			'/favicon.ico',
+			'/',
+			'/metrics',
 		],
 	});
 }

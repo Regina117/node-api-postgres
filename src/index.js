@@ -10,8 +10,9 @@ models.sequelize.sync();
 const server = http.Server(app);
 
 const port = config.port || 3000;
-server.listen(port, () => {
-	logger.info(`App is listening on port ${config.port}`);
+const host = '0.0.0.0';
+server.listen(port, host, () => {
+	logger.info(`App is listening on ${host}:${config.port}`);
 });
 
 const exitHandler = () => {

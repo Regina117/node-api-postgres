@@ -10,17 +10,20 @@ components:
                     format: email
                 name:
                     type: string
-                role:
-                    type: string
+                role_id:
+                    type: number
+                    description: Role ID (2 = admin, 3 = user)
                 created_date_time:
-                    type: date
+                    type: string
+                    format: date-time
                 modified_date_time:
-                    type: date
+                    type: string
+                    format: date-time
             example:
                 id: 1
                 email: fake@example.com
                 name: fake name
-                role: user
+                role_id: 3
                 created_date_time: 2021-02-10T13:38:36.231Z
                 modified_date_time: 2021-02-10T13:38:36.231Z
 

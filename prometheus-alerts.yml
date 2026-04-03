@@ -1,0 +1,113 @@
+groups:
+  - name: node_api_alerts
+    interval: 30s
+    rules:
+      # 🔴 Critical Alerts
+      
+      - alert: HighErrorRate
+        expr: |
+          (
+            sum(rate(http_requests_total{status_code=~"5.."}[5m]))
+            /
+            sum(rate(http_requests_total[5m]))
+          ) > 0.05
+        for: 2m
+        labels:
+          severity: critical
+          team: backend
+        annotations:
+          summary: "Высокий процент ошибок (>5%)"
+          description: "Error rate: {{ $value | humanizePercentage }} для instance {{ $labels.instance }}"
+          dashboard: "http://localhost:3002/d/PTSqcpJWk/nodejs-application-dashboard"
+      
+      - alert: APIDown
+        expr: up{job="node-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          team: backend
+        annotations:
+          summary: "API недоступен"
+          description: "Node.js API на {{ $labels.instance }} не отвечает больше 1 минуты"
+      
+      - alert: HighMemoryUsage
+        expr: process_resident_memory_bytes > 500000000
+        for: 5m
+        labels:
+          severity: critical
+          team: backend
+        annotations:
+          summary: "Высокое потребление памяти (>500MB)"
+          description: "Memory usage: {{ $value | humanize1024 }}B на {{ $labels.instance }}"
+      
+      # 🟡 Warning Alerts
+      
+      - alert: HighRequestRate
+        expr: rate(http_requests_total[1m]) > 100
+        for: 3m
+        labels:
+          severity: warning
+          team: backend
+        annotations:
+          summary: "Высокая нагрузка (>100 req/s)"
+          description: "Request rate: {{ $value }} req/s на {{ $labels.instance }}"
+      
+      - alert: SlowEventLoop
+        expr: nodejs_eventloop_lag_seconds > 0.1
+        for: 2m
+        labels:
+          severity: warning
+          team: backend
+        annotations:
+          summary: "Медленный Event Loop (>100ms)"
+          description: "Event loop lag: {{ $value | humanizeDuration }} на {{ $labels.instance }}"
+      
+      - alert: HighCPUUsage
+        expr: rate(process_cpu_seconds_total[5m]) > 0.8
+        for: 5m
+        labels:
+          severity: warning
+          team: backend
+        annotations:
+          summary: "Высокая загрузка CPU (>80%)"
+          description: "CPU usage: {{ $value | humanizePercentage }} на {{ $labels.instance }}"
+      
+      - alert: TooManyActiveHandles
+        expr: nodejs_active_handles_total > 1000
+        for: 5m
+        labels:
+          severity: warning
+          team: backend
+        annotations:
+          summary: "Слишком много активных handles (>1000)"
+          description: "Active handles: {{ $value }} на {{ $labels.instance }}"
+      
+      # 🔵 Info Alerts
+      
+      - alert: IncreasingMemoryUsage
+        expr: |
+          (
+            process_resident_memory_bytes - process_resident_memory_bytes offset 10m
+          ) > 50000000
+        for: 5m
+        labels:
+          severity: info
+          team: backend
+        annotations:
+          summary: "Рост потребления памяти (+50MB за 10 мин)"
+          description: "Возможная утечка памяти на {{ $labels.instance }}"
+      
+      - alert: HighClientErrorRate
+        expr: |
+          (
+            sum(rate(http_requests_total{status_code=~"4.."}[5m]))
+            /
+            sum(rate(http_requests_total[5m]))
+          ) > 0.1
+        for: 5m
+        labels:
+          severity: info
+          team: backend
+        annotations:
+          summary: "Много клиентских ошибок (>10%)"
+          description: "4xx error rate: {{ $value | humanizePercentage }}"

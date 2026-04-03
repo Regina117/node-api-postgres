@@ -47,7 +47,7 @@ module.exports = router;
  *                - name
  *                - email
  *                - password
- *                - role
+ *                - roleId
  *              properties:
  *                name:
  *                  type: string
@@ -60,14 +60,14 @@ module.exports = router;
  *                  format: password
  *                  minLength: 8
  *                  description: At least one number and one letter
- *                role:
- *                  type: string
- *                  description: user/admin
+ *                roleId:
+ *                  type: number
+ *                  description: Role ID (2 = admin, 3 = user)
  *              example:
  *                name: fake name
  *                email: fake@example.com
  *                password: password1
- *                role: user
+ *                roleId: 3
  *      responses:
  *        "201":
  *          description: Created

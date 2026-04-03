@@ -9,6 +9,9 @@ const createRole = {
 
 const getRoles = {
 	query: Joi.object().keys({
+		name: Joi.string(),
+		description: Joi.string(),
+		sortBy: Joi.string(),
 		limit: Joi.number().min(1),
 		page: Joi.number().min(1),
 	}),

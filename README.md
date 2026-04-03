@@ -1,12 +1,12 @@
-# Nodejs Express base API
+# Node API PostgreSQL
 
-This is a boilerplate application for building REST APIs in Node.js using ES6, Express and PostgreSQL.
+Это приложение-шаблон для создания REST API на Node.js с использованием ES6, Express и PostgreSQL.
 
 ## Getting Started
 
 ### Installation
 
-1. Clone the repository with `https://github.com/japananh/node-express-postgres-boilerplate.git`
+1. Клонируйте репозиторий
 2. Install the dependencies with `yarn install` (click here if [you don't have Yarn installed](https://yarnpkg.com/getting-started/install)
 3. Setup the database on `src/config/postgres.js` and config information on `env.example`
 

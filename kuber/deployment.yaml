@@ -1,0 +1,74 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: node-api
+  namespace: default
+  labels:
+    app: node-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: node-api
+  template:
+    metadata:
+      labels:
+        app: node-api
+    spec:
+      containers:
+      - name: node-api
+        image: node-api:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 3000
+          name: http
+        env:
+        - name: NODE_ENV
+          value: "development"
+        - name: SQL_USERNAME
+          value: "node"
+        - name: SQL_HOST
+          value: "host.docker.internal"
+        - name: SQL_DATABASE_NAME
+          value: "nodeapi"
+        - name: SQL_PASSWORD
+          value: "node"
+        - name: SQL_PORT
+          value: "5432"
+        - name: SQL_DIALECT
+          value: "postgres"
+        - name: JWT_SECRET
+          value: "replace-with-secret-or-use-secretRef"
+        - name: JWT_ACCESS_EXPIRATION_MINUTES
+          value: "30"
+        - name: JWT_REFRESH_EXPIRATION_DAYS
+          value: "30"
+        - name: SMTP_HOST
+          value: "smtp.example.com"
+        - name: SMTP_PORT
+          value: "587"
+        - name: SMTP_USERNAME
+          value: "user@example.com"
+        - name: SMTP_PASSWORD
+          value: "password"
+        - name: EMAIL_FROM
+          value: "noreply@example.com"
+        livenessProbe:
+          httpGet:
+            path: /metrics
+            port: 3000
+          initialDelaySeconds: 10
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /metrics
+            port: 3000
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"

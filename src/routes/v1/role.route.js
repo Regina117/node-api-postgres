@@ -30,7 +30,7 @@ router
 	)
 	.patch(
 		grantAccess('updateAny', resources.ROLE),
-		validate(roleValidation.updateUser),
+		validate(roleValidation.updateRole),
 		roleController.updateRole
 	)
 	.delete(

@@ -1,0 +1,4 @@
+Bug ID,Summary,Module,Severity,Priority,Status,Found Date,Found By,Assigned To,Fixed Date,Verified Date,Test Case,Environment,Description,Steps to Reproduce,Expected Result,Actual Result,Workaround,Root Cause,Fix Description
+BUG-001,,,Critical,P0,Open,,,,,,,Development,,,,,,,
+BUG-002,,,High,P1,Open,,,,,,,Staging,,,,,,,
+BUG-003,,,Medium,P2,Open,,,,,,,Production,,,,,,,
