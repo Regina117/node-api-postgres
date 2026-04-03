@@ -1,16 +1,13 @@
 {
   "name": "node-api-postgresql",
   "version": "1.0.0",
-  "description": "",
+  "description": "REST API на базе japananh/node-express-postgres-boilerplate: QA-доки, автотесты, нагрузка, K8s, Prometheus/Grafana",
   "main": "src/index.js",
   "scripts": {
     "test": "jest --runInBand --detectOpenHandles",
     "test:watch": "jest --watch --runInBand",
     "test:coverage": "jest --coverage --runInBand --detectOpenHandles",
     "test:auth": "jest tests/auth.test.js --runInBand",
-    "test:users": "jest tests/users.test.js --runInBand",
-    "test:roles": "jest tests/roles.test.js --runInBand",
-    "test:security": "jest tests/security.test.js --runInBand",
     "version": "update-changelog && git add CHANGELOG.md",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
@@ -19,7 +16,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+ssh://git@gitlab.com/trungnq89/nodejs-api.git"
+    "url": "https://github.com/Regina117/node-api-postgres.git"
   },
   "keywords": [
     "node",
